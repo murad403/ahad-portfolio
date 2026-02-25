@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #1F7AE0;
+  --color-dark-bg: #070D14;
+  --color-dark-card: rgba(255, 255, 255, 0.04);
+  --color-dark-border: rgba(255, 255, 255, 0.08);
+}
+
+@layer base {
+  body {
+    @apply bg-[#070D14] text-white font-sans antialiased selection:bg-primary/30;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl transition-all duration-300;
+  }
+  
+  .neon-glow {
+    box-shadow: 0 0 20px rgba(31, 122, 224, 0.35);
+  }
+
+  .grid-bg {
+    background-image: linear-gradient(rgba(31, 122, 224, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(31, 122, 224, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .gradient-bg {
+    background: radial-gradient(circle at 50% 50%, #0A111A 0%, #070D14 100%);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070D14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1F7AE0;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #155bb5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
